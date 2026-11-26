@@ -428,17 +428,12 @@ def home(request):
 
 def route(request):
 
+    latitude = 3
+    longitude = 105
+
     client_ip, is_routable = get_client_ip(request)
     if client_ip is None:
         client_ip="0.0.0.0"
-    else:
-        if is_routable:
-            ip_type="Public"
-        else:
-            ip_type="Private"
-
-    ip_address = '175.143.31.41'
-    # ip_address = '192.168.0.184'
 
     try:
         url = 'https://api.ipfind.com/?ip=' + client_ip
@@ -446,12 +441,8 @@ def route(request):
         data1 = json.loads(response.read())
         longitude=data1["longitude"]
         latitude=data1["latitude"]
-    except:
-        url = 'https://api.ipfind.com/?ip=' + ip_address
-        response = urllib.request.urlopen(url)
-        data1 = json.loads(response.read())
-        longitude=data1["longitude"]
-        latitude=data1["latitude"]
+    except Exception:
+        pass
 
 
     m = folium.Map(location=[latitude,longitude],zoom_start=7,)
